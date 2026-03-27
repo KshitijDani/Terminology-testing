@@ -2,6 +2,22 @@ name: Terminology Agent
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Agent mode"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - full
+          - full-latest
+          - process
+          - process-latest
+          - process-issues
+          - process-issues-latest
+          - publish
+          - issues
+          - publish-issues
 
 jobs:
   run:
@@ -24,7 +40,7 @@ jobs:
       - name: Run Terminology Agent
         uses: KshitijDani/Terminology-Agent/.github/actions/terminology-agent@main
         with:
-          mode: full-latest
+          mode: ${{ inputs.mode }}
           transcripts-dir: transcripts
           issue-mode: parent-children
           parent-issue-label: parent-conflict
