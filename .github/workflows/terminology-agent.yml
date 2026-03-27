@@ -24,7 +24,7 @@ jobs:
       - name: Run Terminology Agent
         uses: KshitijDani/Terminology-Agent/.github/actions/terminology-agent@main
         with:
-          mode: process-issues-latest
+          mode: full-latest
           transcripts-dir: transcripts
           issue-mode: parent-children
           parent-issue-label: parent-conflict
