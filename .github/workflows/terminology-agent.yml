@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           cat > /tmp/github-app-key.pem << 'EOF'
-          ${{ secrets.GITHUB_APP_PRIVATE_KEY }}
+          ${{ secrets.TERM_AGENT_PRIVATE_KEY }}
           EOF
           chmod 600 /tmp/github-app-key.pem
 
@@ -32,7 +32,7 @@ jobs:
           LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
           LITELLM_API_BASE: ${{ secrets.LITELLM_API_BASE }}
           LITELLM_MODEL: ${{ secrets.LITELLM_MODEL }}
-          GITHUB_APP_ID: ${{ secrets.GITHUB_APP_ID }}
-          GITHUB_INSTALLATION_ID: ${{ secrets.GITHUB_INSTALLATION_ID }}
+          GITHUB_APP_ID: ${{ secrets.TERM_AGENT_APP_ID }}
+          GITHUB_INSTALLATION_ID: ${{ secrets.TERM_AGENT_INSTALLATION_ID }}
           GITHUB_APP_PRIVATE_KEY_PATH: /tmp/github-app-key.pem
           GITHUB_ASSIGNEE: KshitijDani
