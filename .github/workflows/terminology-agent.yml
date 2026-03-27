@@ -1,0 +1,38 @@
+name: Terminology Agent
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write GitHub App key
+        shell: bash
+        run: |
+          cat > /tmp/github-app-key.pem << 'EOF'
+          ${{ secrets.GITHUB_APP_PRIVATE_KEY }}
+          EOF
+          chmod 600 /tmp/github-app-key.pem
+
+      - name: Run Terminology Agent
+        uses: KshitijDani/Terminology-Agent/.github/actions/terminology-agent@main
+        with:
+          mode: process-issues-latest
+          transcripts-dir: transcripts
+          issue-mode: parent-children
+          parent-issue-label: parent-conflict
+        env:
+          LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
+          LITELLM_API_BASE: ${{ secrets.LITELLM_API_BASE }}
+          LITELLM_MODEL: ${{ secrets.LITELLM_MODEL }}
+          GITHUB_APP_ID: ${{ secrets.GITHUB_APP_ID }}
+          GITHUB_INSTALLATION_ID: ${{ secrets.GITHUB_INSTALLATION_ID }}
+          GITHUB_APP_PRIVATE_KEY_PATH: /tmp/github-app-key.pem
+          GITHUB_ASSIGNEE: KshitijDani
