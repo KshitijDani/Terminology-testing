@@ -47,7 +47,6 @@ jobs:
           mode: ${{ inputs.mode || 'auto' }}
           transcripts-dir: transcripts
           docs-dir: SSEC Docs
-          issue-mode: parent-children
           parent-issue-label: parent-conflict
         env:
           LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
