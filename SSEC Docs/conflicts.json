@@ -1,0 +1,40 @@
+{
+  "conflicts": [
+    {
+      "term": "evaluation rubric",
+      "existing_definition": "Criteria used to assess the quality or correctness of system outputs, embedded within test scenarios or domain dynamics",
+      "new_definition": "A scoring framework for each harm pattern defining pass/fail or graded criteria, aggregated into an overall model grade; follows Vera MH's framework levels.",
+      "existing_transcript_date": "2026-03-09",
+      "transcript": "SafeMind x SSEC v-team weekly-20260316.docx",
+      "transcript_date": "2026-03-16",
+      "reason": "The existing definition describes evaluation rubrics broadly as quality/correctness assessment criteria embedded in test scenarios, while the new definition specifies a narrower, specialized meaning tied to harm pattern scoring, pass/fail grading, aggregated model grades, and a specific framework (Vera MH's framework levels). These are not equivalent \u2014 the new definition introduces domain-specific constraints and a proprietary framework reference absent from the original."
+    },
+    {
+      "term": "schema",
+      "existing_definition": "The structured data representation defining user psychological profiles and states; a core design artifact under active conceptualization",
+      "new_definition": "A standardized data structure that existing benchmarks can be ingested and mapped into, enabling interoperability across evaluation levels",
+      "existing_transcript_date": "2026-03-09",
+      "transcript": "SafeMind x SSEC v-team weekly-20260316.docx",
+      "transcript_date": "2026-03-16",
+      "reason": "The existing definition describes a schema as a design artifact for representing user psychological profiles and states, while the new definition describes a schema as a standardized data structure for ingesting and mapping benchmarks to enable evaluation interoperability. These are fundamentally different purposes and domains with no meaningful overlap."
+    },
+    {
+      "term": "schema",
+      "existing_definition": "The structured data representation defining user psychological profiles and states; a core design artifact under active conceptualization",
+      "new_definition": "A structured data definition that governs the format of test cases and prompts; changes to the schema can break dependent prompts and must be tracked across engineering and clinician views.",
+      "existing_transcript_date": "2026-03-16",
+      "transcript": "SafeMind x SSEC v-team weekly-20260323.docx",
+      "transcript_date": "2026-03-23",
+      "reason": "The existing definition characterizes 'schema' as representing user psychological profiles and states (a domain/content-level artifact), while the new definition characterizes 'schema' as governing the format of test cases and prompts (a technical/structural artifact). These describe fundamentally different referents and purposes for the same term."
+    },
+    {
+      "term": "domain specification",
+      "existing_definition": "A domain-level profile capturing generalizable clinical assumptions, symptoms, and harmful model behaviors for a specific condition such as OCD",
+      "new_definition": "A configuration artifact describing a clinical or application domain, referenced by pointer from test cases rather than merged inline.",
+      "existing_transcript_date": "2026-03-09",
+      "transcript": "SafeMind x SSEC v-team weekly-20260323.docx",
+      "transcript_date": "2026-03-23",
+      "reason": "The existing definition describes a domain specification as a profile capturing clinical assumptions, symptoms, and harmful model behaviors for a specific condition (e.g., OCD), focusing on its content and clinical purpose. The new definition describes it as a configuration artifact referenced by pointer from test cases rather than merged inline, focusing on its structural/architectural role as a reusable, separately referenced artifact. These definitions emphasize incompatible aspects: one is about clinical content composition, the other is about technical referencing mechanism, and neither is a subset or restatement of the other."
+    }
+  ]
+}
