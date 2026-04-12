@@ -1,14 +1,18 @@
 name: Terminology Agent
 
 on:
+  push:
+    paths:
+      - "transcripts/**"
   workflow_dispatch:
     inputs:
       mode:
         description: "Agent mode"
         required: true
-        default: "full"
+        default: "auto"
         type: choice
         options:
+          - auto
           - full
           - full-latest
           - process
@@ -40,8 +44,9 @@ jobs:
       - name: Run Terminology Agent
         uses: KshitijDani/Terminology-Agent/.github/actions/terminology-agent@main
         with:
-          mode: ${{ inputs.mode }}
+          mode: ${{ inputs.mode || 'auto' }}
           transcripts-dir: transcripts
+          docs-dir: SSEC Docs
           issue-mode: parent-children
           parent-issue-label: parent-conflict
         env:
